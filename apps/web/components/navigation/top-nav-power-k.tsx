@@ -222,7 +222,7 @@ export const TopNavPowerK = observer(() => {
         <div
           role="presentation"
           className={cn(
-            "flex h-7 w-full items-center rounded-lg border border-subtle-1 bg-layer-2 p-2 transition-colors duration-200",
+            "flex h-8 w-full items-center rounded-full border border-subtle bg-surface-1 px-3 shadow-raised-100 transition-colors duration-200 focus-within:border-accent-strong hover:border-subtle-1",
             {
               "bg-layer-1": isOpen,
             }
@@ -244,6 +244,12 @@ export const TopNavPowerK = observer(() => {
             placeholder={t("power_k.search_menu.search_commands")}
             className="placeholder-text-placeholder min-w-0 flex-1 bg-transparent text-body-xs-regular text-primary outline-none"
           />
+          {!searchTerm && (
+            <kbd className="ml-2 hidden shrink-0 rounded-md border border-subtle-1 bg-surface-1 px-1.5 py-px font-body text-caption-sm-medium text-placeholder md:inline">
+              {/* i18n-ignore: keyboard shortcut label */}
+              Ctrl K
+            </kbd>
+          )}
           {searchTerm && (
             <div className="ml-2 flex shrink-0">
               <IconButton

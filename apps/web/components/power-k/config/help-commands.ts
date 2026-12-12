@@ -5,6 +5,7 @@
  */
 
 import { ChatOutline, DocumentationOutline, Github, RocketOutline } from "@makeplane/propel/icons";
+import { WORKLOOM_DOCS_URL } from "@plane/constants";
 // components
 import type { TPowerKCommandConfig } from "@/components/power-k/core/types";
 // hooks
@@ -37,10 +38,10 @@ export const usePowerKHelpCommands = (): TPowerKCommandConfig[] => {
       i18n_title: "power_k.help_actions.open_plane_documentation",
       icon: DocumentationOutline,
       action: () => {
-        window.open("https://docs.plane.so/", "_blank", "noopener,noreferrer");
+        window.open(WORKLOOM_DOCS_URL, "_blank", "noopener,noreferrer");
       },
       isEnabled: () => true,
-      isVisible: () => true,
+      isVisible: () => !!WORKLOOM_DOCS_URL,
       closeOnSelect: true,
     },
     {
@@ -53,7 +54,7 @@ export const usePowerKHelpCommands = (): TPowerKCommandConfig[] => {
         window.open("https://forum.plane.so", "_blank", "noopener,noreferrer");
       },
       isEnabled: () => true,
-      isVisible: () => true,
+      isVisible: () => false, // Workloom: Plane community link hidden
       closeOnSelect: true,
     },
     {
@@ -66,7 +67,7 @@ export const usePowerKHelpCommands = (): TPowerKCommandConfig[] => {
         window.open("https://github.com/makeplane/plane/issues/new/choose", "_blank", "noopener,noreferrer");
       },
       isEnabled: () => true,
-      isVisible: () => true,
+      isVisible: () => false, // Workloom: Plane community link hidden
       closeOnSelect: true,
     },
   ];

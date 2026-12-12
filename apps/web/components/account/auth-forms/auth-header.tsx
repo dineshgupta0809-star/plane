@@ -28,30 +28,30 @@ type TAuthHeader = {
 const Titles = {
   [EAuthModes.SIGN_IN]: {
     [EAuthSteps.EMAIL]: {
-      header: "Work in all dimensions.",
-      subHeader: "Welcome back to Workloom.",
+      header: "Welcome back",
+      subHeader: "Sign in to continue to Workloom.",
     },
     [EAuthSteps.PASSWORD]: {
-      header: "Work in all dimensions.",
-      subHeader: "Welcome back to Workloom.",
+      header: "Welcome back",
+      subHeader: "Sign in to continue to Workloom.",
     },
     [EAuthSteps.UNIQUE_CODE]: {
-      header: "Work in all dimensions.",
-      subHeader: "Welcome back to Workloom.",
+      header: "Welcome back",
+      subHeader: "Sign in to continue to Workloom.",
     },
   },
   [EAuthModes.SIGN_UP]: {
     [EAuthSteps.EMAIL]: {
-      header: "Work in all dimensions.",
-      subHeader: "Create your Workloom account.",
+      header: "Create your account",
+      subHeader: "Start planning with Workloom in minutes.",
     },
     [EAuthSteps.PASSWORD]: {
-      header: "Work in all dimensions.",
-      subHeader: "Create your Workloom account.",
+      header: "Create your account",
+      subHeader: "Start planning with Workloom in minutes.",
     },
     [EAuthSteps.UNIQUE_CODE]: {
-      header: "Work in all dimensions.",
-      subHeader: "Create your Workloom account.",
+      header: "Create your account",
+      subHeader: "Start planning with Workloom in minutes.",
     },
   },
 };
@@ -118,8 +118,8 @@ type TAuthHeaderBase = {
 export function AuthHeaderBase(props: TAuthHeaderBase) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-h4-semibold text-primary">{props.header}</span>
-      <span className="text-h4-semibold text-placeholder">{props.subHeader}</span>
+      <span className="text-h3-semibold tracking-tight text-primary">{props.header}</span>
+      <span className="text-body-md-regular text-tertiary">{props.subHeader}</span>
     </div>
   );
 }

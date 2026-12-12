@@ -70,7 +70,7 @@ export function AuthHeaderBase(props: TAuthHeaderBase) {
     <>
       <PageHead title={pageTitle + " - Workloom"} />
       <div className="sticky top-0 flex w-full flex-shrink-0 items-center justify-between gap-6">
-        <Link href="/">
+        <Link href="/" className="lg:invisible">
           <PlaneLockup height={20} width={95} className="text-primary" />
         </Link>
         {additionalAction}

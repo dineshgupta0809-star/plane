@@ -219,7 +219,7 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
               key={subList.id}
               className={cn("group relative flex flex-shrink-0 flex-col", {
                 "w-[336px]": groupByVisibilityToggle.showIssues,
-                "rounded-lg bg-layer-1 p-2": sub_group_by === null,
+                "rounded-xl bg-layer-1 p-2": sub_group_by === null,
                 "bg-layer-1 px-2 pt-1 pb-2": !!sub_group_by,
                 "rounded-b-lg": !!sub_group_by && isLastSubGroup,
               })}

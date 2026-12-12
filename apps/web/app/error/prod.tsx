@@ -5,29 +5,23 @@
  */
 
 // plane imports
+import { SUPPORT_EMAIL } from "@plane/constants";
 import { AnchorButton } from "@makeplane/propel/components/anchor-button";
 import { Button } from "@makeplane/propel/components/button";
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
 // layouts
 import DefaultLayout from "@/layouts/default-layout";
 
-const linkMap = [
-  {
-    key: "mail_to",
-    label: "Contact Support",
-    value: "mailto:support@plane.so",
-  },
-  {
-    key: "status",
-    label: "Status Page",
-    value: "https://status.plane.so/",
-  },
-  {
-    key: "twitter_handle",
-    label: "@planepowers",
-    value: "https://x.com/planepowers",
-  },
-];
+// Workloom: only show a support link when VITE_SUPPORT_EMAIL is set
+const linkMap = SUPPORT_EMAIL
+  ? [
+      {
+        key: "mail_to",
+        label: "Contact Support",
+        value: `mailto:${SUPPORT_EMAIL}`,
+      },
+    ]
+  : [];
 
 // Production Error Component
 interface ProdErrorComponentProps {

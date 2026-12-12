@@ -6,16 +6,17 @@
 
 import React from "react";
 import Link from "next/link";
-import { EAuthModes } from "@plane/constants";
+import { EAuthModes, WORKLOOM_PRIVACY_URL, WORKLOOM_TERMS_URL } from "@plane/constants";
 
 interface TermsAndConditionsProps {
   authType?: EAuthModes;
 }
 
 // Constants for better maintainability
+// Workloom: links come from VITE_WORKLOOM_TERMS_URL / VITE_WORKLOOM_PRIVACY_URL; the line is hidden until both are set
 const LEGAL_LINKS = {
-  termsOfService: "https://plane.so/legals/terms-and-conditions",
-  privacyPolicy: "https://plane.so/legals/privacy-policy",
+  termsOfService: WORKLOOM_TERMS_URL,
+  privacyPolicy: WORKLOOM_PRIVACY_URL,
 } as const;
 
 const MESSAGES = {
@@ -33,6 +34,7 @@ function LegalLink({ href, children }: { href: string; children: React.ReactNode
 }
 
 export function TermsAndConditions({ authType = EAuthModes.SIGN_IN }: TermsAndConditionsProps) {
+  if (!LEGAL_LINKS.termsOfService || !LEGAL_LINKS.privacyPolicy) return null;
   return (
     <div className="flex items-center justify-center">
       <p className="text-center text-body-xs-regular whitespace-pre-line text-tertiary">
