@@ -6,76 +6,79 @@
  * Loaded after "@makeplane/propel/styles" in index.css, in the same `base`
  * layer, so same-selector declarations here win by source order.
  *
- * Brand: indigo (hue 277), matching the Workloom logo (#4338CA family).
+ * Brand: teal (hue 184) on slate neutrals, with a dark-ink frame and sidebar
+ * (see workloom-ink.css). Change the brand by editing the hue and ramps here.
  */
 
 @layer base {
   :root,
   :host {
-    /* ---------- Neutrals: near-white, faint indigo tint ---------- */
-    --neutral-white: oklch(1 0 0);
-    --neutral-100: oklch(0.992 0.0015 277);
-    --neutral-200: oklch(0.984 0.002 277);
-    --neutral-300: oklch(0.968 0.003 277);
-    --neutral-400: oklch(0.945 0.004 277);
-    --neutral-500: oklch(0.918 0.005 277);
-    --neutral-600: oklch(0.882 0.006 277);
-    --neutral-700: oklch(0.845 0.007 277);
-    --neutral-800: oklch(0.58 0.012 277);
-    --neutral-900: oklch(0.49 0.012 277);
-    --neutral-1000: oklch(0.415 0.012 277);
-    --neutral-1100: oklch(0.32 0.012 277);
-    --neutral-1200: oklch(0.2 0.012 277);
+    /* ---------- Neutrals: slate ---------- */
+    --neutral-white: oklch(1 0 255);
+    --neutral-100: oklch(0.993 0.002 255);
+    --neutral-200: oklch(0.985 0.003 255);
+    --neutral-300: oklch(0.97 0.004 255);
+    --neutral-400: oklch(0.948 0.005 255);
+    --neutral-500: oklch(0.92 0.007 255);
+    --neutral-600: oklch(0.885 0.009 255);
+    --neutral-700: oklch(0.845 0.011 255);
+    --neutral-800: oklch(0.585 0.018 255);
+    --neutral-900: oklch(0.495 0.02 255);
+    --neutral-1000: oklch(0.42 0.022 255);
+    --neutral-1100: oklch(0.325 0.022 255);
+    --neutral-1200: oklch(0.205 0.02 255);
 
-    /* ---------- Brand: Workloom indigo ---------- */
-    --brand-50: oklch(0.985 0.008 277);
-    --brand-100: oklch(0.972 0.016 277);
-    --brand-200: oklch(0.945 0.032 277);
-    --brand-300: oklch(0.905 0.056 277);
-    --brand-400: oklch(0.85 0.09 277);
-    --brand-500: oklch(0.775 0.13 277);
-    --brand-600: oklch(0.68 0.175 277);
-    --brand-700: oklch(0.59 0.215 277);
-    --brand-800: oklch(0.51 0.23 277);
-    --brand-900: oklch(0.44 0.2 277);
-    --brand-1000: oklch(0.37 0.165 277);
-    --brand-1100: oklch(0.3 0.125 277);
-    --brand-1200: oklch(0.24 0.09 277);
-    --brand-default: oklch(0.511 0.23 277);
+    /* ---------- Brand: Workloom teal ---------- */
+    --brand-50: oklch(0.985 0.012 184);
+    --brand-100: oklch(0.968 0.025 184);
+    --brand-200: oklch(0.935 0.045 184);
+    --brand-300: oklch(0.89 0.07 184);
+    --brand-400: oklch(0.83 0.1 184);
+    --brand-500: oklch(0.76 0.125 184);
+    --brand-600: oklch(0.68 0.135 184);
+    --brand-700: oklch(0.6 0.125 184);
+    --brand-800: oklch(0.53 0.11 184);
+    --brand-900: oklch(0.46 0.095 184);
+    --brand-1000: oklch(0.39 0.08 184);
+    --brand-1100: oklch(0.32 0.065 184);
+    --brand-1200: oklch(0.25 0.05 184);
+    --brand-default: oklch(0.55 0.11 184);
 
-    /* Minimal: the app frame is almost the same white as the content */
-    --bg-canvas: var(--neutral-200);
+    /* Bold frame: the app canvas around the content is dark ink */
+    --bg-canvas: oklch(0.175 0.014 255);
 
     @variant dark {
-      --neutral-black: oklch(0.16 0.006 277);
-      --neutral-white: oklch(0.985 0.002 277);
-      --neutral-100: oklch(0.19 0.007 277);
-      --neutral-200: oklch(0.215 0.008 277);
-      --neutral-300: oklch(0.24 0.009 277);
-      --neutral-400: oklch(0.265 0.01 277);
-      --neutral-500: oklch(0.305 0.011 277);
-      --neutral-600: oklch(0.345 0.012 277);
-      --neutral-700: oklch(0.4 0.012 277);
-      --neutral-800: oklch(0.6 0.012 277);
-      --neutral-900: oklch(0.685 0.01 277);
-      --neutral-1000: oklch(0.765 0.008 277);
-      --neutral-1100: oklch(0.845 0.006 277);
-      --neutral-1200: oklch(0.925 0.004 277);
+      /* ---------- Neutrals: slate ---------- */
+      --neutral-black: oklch(0.15 0.012 255);
+      --neutral-white: oklch(0.985 0.002 255);
+      --neutral-100: oklch(0.175 0.014 255);
+      --neutral-200: oklch(0.2 0.016 255);
+      --neutral-300: oklch(0.225 0.018 255);
+      --neutral-400: oklch(0.25 0.019 255);
+      --neutral-500: oklch(0.29 0.02 255);
+      --neutral-600: oklch(0.33 0.02 255);
+      --neutral-700: oklch(0.385 0.02 255);
+      --neutral-800: oklch(0.58 0.018 255);
+      --neutral-900: oklch(0.67 0.015 255);
+      --neutral-1000: oklch(0.75 0.012 255);
+      --neutral-1100: oklch(0.84 0.008 255);
+      --neutral-1200: oklch(0.93 0.005 255);
 
-      --brand-50: oklch(0.175 0.035 277);
-      --brand-100: oklch(0.205 0.05 277);
-      --brand-200: oklch(0.25 0.075 277);
-      --brand-300: oklch(0.315 0.105 277);
-      --brand-400: oklch(0.395 0.14 277);
-      --brand-500: oklch(0.445 0.165 277);
-      --brand-600: oklch(0.56 0.185 277);
-      --brand-700: oklch(0.66 0.17 277);
-      --brand-800: oklch(0.73 0.14 277);
-      --brand-900: oklch(0.87 0.065 277);
-      --brand-1000: oklch(0.925 0.038 277);
-      --brand-1100: oklch(0.96 0.02 277);
-      --brand-1200: oklch(0.982 0.009 277);
-      --brand-default: oklch(0.64 0.18 277);
+      /* ---------- Brand: Workloom teal ---------- */
+      --brand-50: oklch(0.19 0.03 184);
+      --brand-100: oklch(0.22 0.04 184);
+      --brand-200: oklch(0.26 0.055 184);
+      --brand-300: oklch(0.32 0.07 184);
+      --brand-400: oklch(0.4 0.09 184);
+      --brand-500: oklch(0.48 0.105 184);
+      --brand-600: oklch(0.58 0.12 184);
+      --brand-700: oklch(0.68 0.125 184);
+      --brand-800: oklch(0.76 0.12 184);
+      --brand-900: oklch(0.87 0.075 184);
+      --brand-1000: oklch(0.93 0.045 184);
+      --brand-1100: oklch(0.96 0.025 184);
+      --brand-1200: oklch(0.985 0.01 184);
+      --brand-default: oklch(0.62 0.12 184);
 
       --bg-canvas: var(--neutral-black);
     }
@@ -100,11 +103,11 @@
   --control-radius-2xl: 0.75rem; /* 12px */
 
   /* Lighter, slightly indigo-tinted shadows */
-  --shadow-raised-100: 0px 1px 2px 0px rgb(30 27 75 / 0.04);
-  --shadow-raised-200: 0px 1px 3px 0px rgb(30 27 75 / 0.06), 0px 1px 2px -1px rgb(30 27 75 / 0.04);
-  --shadow-raised-300: 0px 4px 12px -2px rgb(30 27 75 / 0.07), 0px 2px 4px -2px rgb(30 27 75 / 0.04);
-  --shadow-overlay-100: 0px 12px 32px -8px rgb(30 27 75 / 0.1), 0px 2px 6px -2px rgb(30 27 75 / 0.05);
-  --shadow-overlay-200: 0px 24px 56px -12px rgb(30 27 75 / 0.16), 0px 4px 10px -4px rgb(30 27 75 / 0.06);
+  --shadow-raised-100: 0px 1px 2px 0px rgb(15 23 42 / 0.04);
+  --shadow-raised-200: 0px 1px 3px 0px rgb(15 23 42 / 0.06), 0px 1px 2px -1px rgb(15 23 42 / 0.04);
+  --shadow-raised-300: 0px 4px 12px -2px rgb(15 23 42 / 0.07), 0px 2px 4px -2px rgb(15 23 42 / 0.04);
+  --shadow-overlay-100: 0px 12px 32px -8px rgb(15 23 42 / 0.1), 0px 2px 6px -2px rgb(15 23 42 / 0.05);
+  --shadow-overlay-200: 0px 24px 56px -12px rgb(15 23 42 / 0.16), 0px 4px 10px -4px rgb(15 23 42 / 0.06);
 }
 
 /*

@@ -16,6 +16,8 @@
 @import "@makeplane/propel/styles";
 /* Workloom design tokens (brand colour, neutrals, radius, shadows) */
 @import "./workloom-theme.css";
+/* Workloom: .wl-ink scopes dark tokens to the sidebar/frame (generated) */
+@import "./workloom-ink.css";
 @source "../**/*.{ts,tsx}";
 
 * {

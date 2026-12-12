@@ -227,7 +227,8 @@ export function ResizableSidebar({
       >
         <aside
           className={cn(
-            "group/sidebar relative flex h-full w-full flex-col overflow-hidden bg-surface-1",
+            // Workloom: dark-ink sidebar (wl-ink scopes dark tokens to this element)
+            "wl-ink group/sidebar relative flex h-full w-full flex-col overflow-hidden bg-surface-1 text-primary",
             isAnyExtendedSidebarExpanded && "rounded-none"
           )}
         >
@@ -277,7 +278,7 @@ export function ResizableSidebar({
       >
         <aside
           className={cn(
-            "group/sidebar relative z-20 flex h-full w-full flex-col overflow-hidden bg-surface-1 pt-4",
+            "wl-ink group/sidebar relative z-20 flex h-full w-full flex-col overflow-hidden bg-surface-1 pt-4 text-primary",
             "self-center rounded-md rounded-tl-none rounded-bl-none border-r border-subtle",
             isAnyExtendedSidebarExpanded && "rounded-none"
           )}

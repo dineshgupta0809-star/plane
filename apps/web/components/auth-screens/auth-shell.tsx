@@ -24,10 +24,10 @@ const HIGHLIGHTS = [
 export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative z-10 flex h-screen w-screen overflow-hidden bg-surface-1">
-      <aside className="relative hidden w-[44%] max-w-[640px] flex-col justify-between overflow-hidden bg-[oklch(0.33_0.17_277)] p-12 text-white lg:flex">
+      <aside className="relative hidden w-[44%] max-w-[640px] flex-col justify-between overflow-hidden bg-[oklch(0.175_0.014_255)] p-12 text-white lg:flex">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_0%_0%,oklch(0.55_0.22_277/0.55),transparent_60%),radial-gradient(90%_70%_at_100%_100%,oklch(0.6_0.2_300/0.35),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_80%_at_0%_0%,oklch(0.55_0.11_184/0.55),transparent_60%),radial-gradient(90%_70%_at_100%_100%,oklch(0.6_0.12_230/0.35),transparent_60%)]"
         />
         <div
           aria-hidden
@@ -42,7 +42,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           <ul className="flex flex-col gap-4">
             {HIGHLIGHTS.map((item) => (
               <li key={item} className="flex items-start gap-3 text-[15px] text-white/85">
-                <CheckDoneFilled className="mt-0.5 size-5 shrink-0 text-[oklch(0.85_0.09_277)]" />
+                <CheckDoneFilled className="mt-0.5 size-5 shrink-0 text-[oklch(0.85_0.09_184)]" />
                 <span>{item}</span>
               </li>
             ))}
