@@ -8,17 +8,13 @@ import { useEffect, useRef, useState } from "react";
 import { observer } from "mobx-react";
 // plane helpers
 import { useOutsideClickDetector } from "@plane/hooks";
-import { useTranslation } from "@plane/i18n";
-import { PreferencesOutline } from "@makeplane/propel/icons";
 import { ScrollArea } from "@makeplane/propel/components/scroll-area";
 // components
 import { CustomizeNavigationDialog } from "@/components/navigation/customize-navigation-dialog";
 // hooks
 import { useAppTheme } from "@/hooks/store/use-app-theme";
 import useSize from "@/hooks/use-window-size";
-import { AppSidebarToggleButton } from "./sidebar-toggle-button";
-import { IconButton } from "@makeplane/propel/components/icon-button";
-import { Icon } from "@makeplane/propel/components/icon";
+import { WorkloomSidebarFooter, WorkloomSidebarHeader } from "./workloom-sidebar-chrome";
 
 type TSidebarWrapperProps = {
   title: string;
@@ -28,8 +24,6 @@ type TSidebarWrapperProps = {
 
 export const SidebarWrapper = observer(function SidebarWrapper(props: TSidebarWrapperProps) {
   const { title, children, quickActions } = props;
-  // translation
-  const { t } = useTranslation();
   // state
   const [isCustomizeNavDialogOpen, setIsCustomizeNavDialogOpen] = useState(false);
   // store hooks
@@ -54,23 +48,8 @@ export const SidebarWrapper = observer(function SidebarWrapper(props: TSidebarWr
       <CustomizeNavigationDialog isOpen={isCustomizeNavDialogOpen} onClose={() => setIsCustomizeNavDialogOpen(false)} />
       <div ref={ref} className="relative flex h-full w-full animate-fade-in flex-col pt-2.5">
         <div className="flex flex-col gap-3 px-3">
-          {/* Workspace switcher and settings */}
-
-          <div className="flex items-center justify-between gap-2 px-1">
-            <span className="text-body-md-medium text-primary">{title}</span>
-            <div className="flex items-center gap-2">
-              {title === "Projects" && (
-                <IconButton
-                  size="md"
-                  variant="ghost"
-                  icon={<Icon icon={PreferencesOutline} />}
-                  aria-label={t("customize_navigation")}
-                  onClick={() => setIsCustomizeNavDialogOpen(true)}
-                />
-              )}
-              <AppSidebarToggleButton />
-            </div>
-          </div>
+          {/* Workloom: workspace switcher + search (Plane's top bar is removed) */}
+          <WorkloomSidebarHeader />
           {/* Quick actions */}
           {quickActions}
         </div>
@@ -80,6 +59,9 @@ export const SidebarWrapper = observer(function SidebarWrapper(props: TSidebarWr
             <div className="flex min-h-full w-full flex-col gap-3 overflow-x-hidden px-3 pt-3 pb-3">{children}</div>
           </ScrollArea>
         </div>
+        <WorkloomSidebarFooter
+          onCustomize={title === "Projects" ? () => setIsCustomizeNavDialogOpen(true) : undefined}
+        />
       </div>
     </>
   );

@@ -31,6 +31,9 @@ export const SUPPORT_EMAIL = process.env.VITE_SUPPORT_EMAIL || "";
 export const WORKLOOM_DOCS_URL = process.env.VITE_WORKLOOM_DOCS_URL || "";
 export const WORKLOOM_TERMS_URL = process.env.VITE_WORKLOOM_TERMS_URL || "";
 export const WORKLOOM_PRIVACY_URL = process.env.VITE_WORKLOOM_PRIVACY_URL || "";
+// Where users can get Workloom's source code (required by the AGPL-3.0 licence, section 13)
+export const WORKLOOM_SOURCE_URL =
+  process.env.VITE_WORKLOOM_SOURCE_URL || "https://github.com/dineshgupta0809-star/plane/tree/workloom";
 // marketing links
 export const MARKETING_PRICING_PAGE_LINK = "https://plane.so/pricing";
 export const MARKETING_CONTACT_US_PAGE_LINK = "https://plane.so/contact";

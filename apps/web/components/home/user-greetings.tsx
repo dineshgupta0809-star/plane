@@ -45,17 +45,24 @@ export function UserGreetingsView(props: IUserGreetingsView) {
 
   const greeting = parseInt(hour, 10) < 12 ? "morning" : parseInt(hour, 10) < 18 ? "afternoon" : "evening";
 
+  // Workloom: left-aligned welcome banner with a soft indigo wash
   return (
-    <div className="my-6 flex flex-col items-center">
-      <h2 className="text-center text-h4-semibold">
-        {t("good")} {t(greeting)}, {user?.first_name} {user?.last_name}
-      </h2>
-      <h5 className="flex items-center gap-2 font-medium text-placeholder">
-        <div>{greeting === "morning" ? "🌤️" : greeting === "afternoon" ? "🌥️" : "🌙️"}</div>
-        <div>
-          {weekDay}, {date} {timeString}
-        </div>
-      </h5>
+    <div className="relative my-6 overflow-hidden rounded-2xl border border-subtle bg-surface-1 px-6 py-5 shadow-raised-100">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_100%_0%,var(--brand-200),transparent_60%)] opacity-80"
+      />
+      <div className="relative flex flex-col gap-1">
+        <span className="flex items-center gap-1.5 text-caption-md-medium tracking-wide text-tertiary uppercase">
+          <span>{greeting === "morning" ? "🌤️" : greeting === "afternoon" ? "🌥️" : "🌙️"}</span>
+          <span>
+            {weekDay}, {date} · {timeString}
+          </span>
+        </span>
+        <h2 className="text-h3-semibold tracking-tight text-primary">
+          {t("good")} {t(greeting)}, {user?.first_name}
+        </h2>
+      </div>
     </div>
   );
 }

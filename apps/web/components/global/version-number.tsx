@@ -11,8 +11,15 @@ import packageJson from "package.json";
 export function PlaneVersionNumber() {
   const { t } = useTranslation();
   return (
-    <span>
-      {t("version")}: v{packageJson.version}
+    <span className="flex flex-col gap-0.5">
+      <span>
+        {/* i18n-ignore: product name */}
+        Workloom · {t("version")} v{packageJson.version}
+      </span>
+      <span className="text-placeholder">
+        {/* i18n-ignore: open-source attribution */}
+        Built on Plane (open source, AGPL-3.0)
+      </span>
     </span>
   );
 }

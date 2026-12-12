@@ -97,19 +97,16 @@ const KanbanIssueDetailsBlock = observer(function KanbanIssueDetailsBlock(props:
 
   return (
     <>
-      <div className="relative">
-        {issue.project_id && (
-          <IssueIdentifier
-            issueId={issue.id}
-            projectId={issue.project_id}
-            size="xs"
-            variant="tertiary"
-            displayProperties={displayProperties}
-          />
-        )}
+      {/* Workloom card: title first, properties, then a quiet footer with the work item ID */}
+      <div className="relative pr-6">
+        <Tooltip label={issue.name} layout="stacked" disabled={isMobile}>
+          <div className="w-full text-body-sm-semibold break-words text-primary">
+            <span>{issue.name}</span>
+          </div>
+        </Tooltip>
         {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
         <div
-          className={cn("absolute -top-1 right-0", {
+          className={cn("absolute -top-1 -right-1", {
             "invisible group-focus-within/kanban-block:visible group-hover/kanban-block:visible has-[[data-popup-open]]:visible":
               !isMobile,
             "!visible": isMenuActive,
@@ -124,14 +121,8 @@ const KanbanIssueDetailsBlock = observer(function KanbanIssueDetailsBlock(props:
         </div>
       </div>
 
-      <Tooltip label={issue.name} layout="stacked" disabled={isMobile}>
-        <div className="w-full text-body-sm-medium break-words text-primary">
-          <span>{issue.name}</span>
-        </div>
-      </Tooltip>
-
       <IssueProperties
-        className="flex flex-wrap items-center gap-2 whitespace-nowrap text-tertiary"
+        className="flex flex-wrap items-center gap-1.5 whitespace-nowrap text-tertiary"
         issue={issue}
         displayProperties={displayProperties}
         activeLayout="Kanban"
@@ -139,6 +130,18 @@ const KanbanIssueDetailsBlock = observer(function KanbanIssueDetailsBlock(props:
         isReadOnly={isReadOnly}
         isEpic={isEpic}
       />
+
+      {issue.project_id && (
+        <div className="flex items-center justify-between border-t border-subtle pt-2.5">
+          <IssueIdentifier
+            issueId={issue.id}
+            projectId={issue.project_id}
+            size="xs"
+            variant="tertiary"
+            displayProperties={displayProperties}
+          />
+        </div>
+      )}
     </>
   );
 });

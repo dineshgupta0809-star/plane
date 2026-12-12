@@ -7,7 +7,7 @@
 import React from "react";
 import { observer } from "mobx-react";
 import { HelpOutline, PagesOutline, UserAltOutline } from "@makeplane/propel/icons";
-import { SUPPORT_EMAIL, WORKLOOM_DOCS_URL } from "@plane/constants";
+import { SUPPORT_EMAIL, WORKLOOM_DOCS_URL, WORKLOOM_SOURCE_URL } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 // ui
 import { Icon } from "@makeplane/propel/components/icon";
@@ -67,6 +67,11 @@ export const HelpMenuRoot = observer(function HelpMenuRoot() {
           )}
           {(WORKLOOM_DOCS_URL || SUPPORT_EMAIL) && <MenuSeparator />}
           <MenuItem label={t("keyboard_shortcuts")} onClick={() => toggleShortcutsListModal(true)} />
+          <MenuItem
+            // i18n-ignore: AGPL source-code link label
+            label="Source code"
+            onClick={() => window.open(WORKLOOM_SOURCE_URL, "_blank", "noopener,noreferrer")}
+          />
         </MenuContent>
       </Menu>
     </>

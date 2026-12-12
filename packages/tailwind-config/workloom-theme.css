@@ -83,6 +83,14 @@
 }
 
 @theme {
+  /* Workloom typeface: Plus Jakarta Sans (loaded in each app's root.tsx) */
+  --font-heading:
+    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+  --font-body:
+    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+
   /* Softer, rounder controls (buttons, inputs, menus) */
   --control-radius-xs: 0.3125rem; /* 5px */
   --control-radius-sm: 0.4375rem; /* 7px */
