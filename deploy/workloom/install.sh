@@ -6,7 +6,13 @@
 #
 # Optional: set your own domain instead of the server's public IP
 #   curl -fsSL ... | sudo WORKLOOM_ADDRESS=pm.example.com bash
+#
+# Run on your own laptop (Docker Desktop must be running), from inside the cloned repo:
+#   bash deploy/workloom/install.sh --local      -> open http://localhost
 set -euo pipefail
+
+LOCAL=0
+[ "${1:-}" = "--local" ] && LOCAL=1
 
 REPO_URL="${WORKLOOM_REPO:-https://github.com/dineshgupta0809-star/plane.git}"
 BRANCH="${WORKLOOM_BRANCH:-workloom}"
@@ -14,10 +20,17 @@ INSTALL_DIR="${WORKLOOM_DIR:-/opt/workloom}"
 
 say() { echo -e "\n\033[1;34m==> $*\033[0m"; }
 
-if [ "$(id -u)" -ne 0 ]; then
+if [ "$LOCAL" = 1 ]; then
+  command -v docker >/dev/null 2>&1 || { echo "Install and start Docker Desktop first: https://www.docker.com/products/docker-desktop/" >&2; exit 1; }
+  docker info >/dev/null 2>&1 || { echo "Docker is installed but not running. Start Docker Desktop and try again." >&2; exit 1; }
+  INSTALL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+  WORKLOOM_ADDRESS="${WORKLOOM_ADDRESS:-localhost}"
+elif [ "$(id -u)" -ne 0 ]; then
   echo "Please run as root (use sudo)." >&2
   exit 1
 fi
+
+if [ "$LOCAL" = 0 ]; then
 
 say "Installing base packages"
 apt-get update -y
@@ -50,6 +63,7 @@ if [ -d "$INSTALL_DIR/.git" ]; then
 else
   git clone --depth 1 -b "$BRANCH" "$REPO_URL" "$INSTALL_DIR"
 fi
+fi # end server-only setup
 cd "$INSTALL_DIR"
 
 ADDRESS="${WORKLOOM_ADDRESS:-$(curl -fsS https://ifconfig.me || hostname -I | awk '{print $1}')}"
