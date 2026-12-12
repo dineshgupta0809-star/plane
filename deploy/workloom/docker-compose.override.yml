@@ -1,0 +1,8 @@
+# Workloom additions to the root docker-compose.yml (used by deploy/workloom/install.sh).
+services:
+  live:
+    env_file:
+      - ./apps/live/.env
+    depends_on:
+      - api
+      - plane-redis
